@@ -7,6 +7,7 @@
 #include "Item.h"
 #include "Player.h"
 #include "Spell.h"
+#include "SpellHistory.h"
 #include "SpellMgr.h"
 #include "WorldSession.h"
 
@@ -141,11 +142,13 @@ public:
                     return "COOLDOWN";
             }
         }
-        if (definition->CooldownScope != ToyCooldownScope::None && player->HasSpellCooldown(definition->SpellId))
-            return "COOLDOWN";
         SpellInfo const* spellInfo = sSpellMgr->GetSpellInfo(definition->SpellId);
         if (!spellInfo)
             return "CAST_FAILED";
+        // Core tracks item and spell category cooldowns separately.
+        std::uint32_t const castItemId = definition->ActionKind == ToyActionKind::ItemUse ? definition->ItemId : 0;
+        if (definition->CooldownScope != ToyCooldownScope::None && player->GetSpellHistory()->HasCooldown(spellInfo, castItemId))
+            return "COOLDOWN";
         if (spellInfo->CheckLocation(player->GetMapId(), player->GetZoneId(), player->GetAreaId(), player, true) != SPELL_CAST_OK)
             return "MAP_RESTRICTED";
 

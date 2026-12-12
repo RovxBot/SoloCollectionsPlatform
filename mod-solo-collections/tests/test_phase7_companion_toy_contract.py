@@ -31,7 +31,7 @@ class CompanionProviderContractTests(unittest.TestCase):
         self.assertIn("HasPendingMutation(account)", service)
         self.assertIn("CompanionCollectionTypeId", service)
         self.assertIn("for (std::uint32_t spellId : definition.UnlockSpellIds)", service)
-        self.assertIn("definition->CanonicalActionSpellId", service)
+        self.assertIn("sSpellMgr->GetSpellInfo(definition.CanonicalActionSpellId)", service)
         self.assertNotIn("CollectionMutationKind::Revoke", service)
 
     def test_toggle_and_replacement_never_touch_combat_pet_state(self):
@@ -74,7 +74,10 @@ class ToyProviderContractTests(unittest.TestCase):
         self.assertIn("IsCompiledToyCustomHandler", catalog)
         self.assertIn("GetToyCatalog().Find(collectionId)", service)
         self.assertIn("GetAccountCollectionCache().IsOwned", service)
-        self.assertIn("player->HasSpellCooldown", service)
+        self.assertIn('#include "SpellHistory.h"', service)
+        self.assertIn("definition->ActionKind == ToyActionKind::ItemUse ? definition->ItemId : 0", service)
+        self.assertIn("definition->CooldownScope != ToyCooldownScope::None && "
+                      "player->GetSpellHistory()->HasCooldown(spellInfo, castItemId)", service)
         self.assertIn("_accountCooldowns", service)
         self.assertIn("request.TypeId == ToyCollectionTypeId.Value()", protocol)
         self.assertIn('request.ActionId != "USE"', protocol)
