@@ -56,6 +56,16 @@ The final path must be:
 <WoW>/Interface/AddOns/SoloCollections/SoloCollections.toc
 ```
 
+Install [DragonUI 3.0 and DragonUI_Options](https://github.com/NeticSoul/DragonUI/releases)
+and [DragonUI_NewEra](https://github.com/ghbset/DragonUI_NewEra) directly from upstream.
+[!!!ClassicAPI 1.33](https://gitlab.com/Tsoukie/classicapi) is recommended.
+Remove old split `DragonUI_NewEra_*` folders when migrating. Back up your settings
+before following DragonUI's 2.5 to 3.0 profile reset instructions.
+Copy `SoloCollections` and `SoloCollections_WardrobeData` as sibling folders under
+`Interface/AddOns`. For local wardrobe and fallback journal artwork, also install
+the matching `SoloCollections_EzUI` folder. Use `/sc compatibility` to check the
+loaded versions, journal and SC2 status.
+
 Start the world server and require `event=startup_versions` plus
 `event=schema_check result=ready`. In game, run:
 

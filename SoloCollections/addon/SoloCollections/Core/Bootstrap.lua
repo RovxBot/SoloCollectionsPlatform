@@ -672,7 +672,18 @@ SLASH_SOLOCOLLECTIONS2 = "/collections"
 SlashCmdList.SOLOCOLLECTIONS = function(message)
     local command = string.lower((message or ""):match("^%s*(.-)%s*$"))
     local devBuild = SC.BUILD_CHANNEL == "development"
-    if command == "reset" then
+    if command == "compatibility" then
+        local journal = SC.UsesDragonUIJournal and SC:UsesDragonUIJournal() and "DragonUI" or "SoloCollections"
+        local metadata = C_AddOns and C_AddOns.GetAddOnMetadata or GetAddOnMetadata
+        local function version(name) return metadata(name, "Version") or "unavailable" end
+        DEFAULT_CHAT_FRAME:AddMessage("DragonUI " .. version("DragonUI") .. " / NewEra " ..
+            version("DragonUI_NewEra") .. " / ClassicAPI " .. version("!!!ClassicAPI") ..
+            " / " .. tostring(SC.UIPlatform.adapter or SC.UIPlatform.reason))
+        DEFAULT_CHAT_FRAME:AddMessage("Journal " .. journal .. " / Creature presenter " ..
+            SC.ModelProvider.GetMode("CREATURE") .. " / SC2 " .. SC.CollectionState.GetState() ..
+            " / Mounts " .. SC.CollectionState.GetCategoryState("MOUNTS") ..
+            " / Pets " .. SC.CollectionState.GetCategoryState("PETS"))
+    elseif command == "reset" then
         SC:ResetLayoutAndFilters()
     elseif command == "transmog" or command == "tmog" or command == "幻化" then
         SC:ToggleTransmog()

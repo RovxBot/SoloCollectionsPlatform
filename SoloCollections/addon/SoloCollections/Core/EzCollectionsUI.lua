@@ -139,7 +139,7 @@ function EzUI.ShowUnavailableNotice(parent, context, reason)
     end
     local detail = EzUI.DescribeFailure(reason)
     if context and context ~= "" then detail = tostring(context) .. "\n" .. detail end
-    overlay.scBody:SetText(detail .. "\n请使用 SoloClientSuite 本地素材导入器重新构建。")
+    overlay.scBody:SetText(detail .. "\n请安装与当前版本匹配的 SoloCollections_EzUI 素材包。")
     overlay:Show()
     return overlay
 end

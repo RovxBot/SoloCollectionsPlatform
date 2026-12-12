@@ -26,7 +26,7 @@ backend.
 
 - A unified window for mounts, companions, toys, appearance items, and sets.
   Transmogrification uses a separate Wardrobe window opened from its minimap button.
-- When the optional legacy DragonUI AddOn is enabled, mounts and companions use
+- When DragonUI’s collections module is enabled, mounts and companions use
   its Pets & Mounts journal while retaining SoloCollections' authoritative SC2
   state and actions.
 - Server-authoritative SC2 handshakes, account snapshots, revision deltas, and
@@ -136,18 +136,15 @@ for full build, SQL, configuration, and startup instructions.
 
 ### 3. Install the AddOn
 
-Copy the complete directory:
-
-```text
-SoloCollections/addon/SoloCollections
-    -> <WoW>/Interface/AddOns/SoloCollections
-```
-
-The final path must contain:
-
-```text
-<WoW>/Interface/AddOns/SoloCollections/SoloCollections.toc
-```
+Install [DragonUI 3.0 and DragonUI_Options](https://github.com/NeticSoul/DragonUI/releases)
+and [DragonUI_NewEra](https://github.com/ghbset/DragonUI_NewEra) directly from upstream.
+[!!!ClassicAPI 1.33](https://gitlab.com/Tsoukie/classicapi) is recommended.
+Remove old split `DragonUI_NewEra_*` folders when migrating. Back up your settings
+before following DragonUI's 2.5 to 3.0 profile reset instructions.
+Copy `SoloCollections` and `SoloCollections_WardrobeData` as sibling folders under
+`Interface/AddOns`. For local wardrobe and fallback journal artwork, also install
+the matching `SoloCollections_EzUI` folder. Use `/sc compatibility` to check the
+loaded versions, journal and SC2 status.
 
 ### 4. Verify the connection
 
@@ -189,21 +186,16 @@ client-extracted assets. Read the
 
 | Area | Command or entry point |
 | --- | --- |
-| AddOn | No compile step; copy `addon/SoloCollections` |
+| AddOn | No compile step; copy `addon/SoloCollections` and `addon/SoloCollections_WardrobeData` |
 | Python dependencies | `python -m pip install -r client-extension/SoloCam/requirements-dev.txt` |
 | AddOn/catalog contracts | `python -m unittest discover -s tools/collections/tests -p "test_*.py"` |
 | SoloCam portable contracts | `python -m unittest discover -s client-extension/SoloCam/tests -p "test_*.py"` |
 | SoloCam x86 DLL | `client-extension/SoloCam/scripts/build.ps1` |
 | Catalog generation | `tools/catalog/generate_catalog.py`, with legally obtained external evidence inputs |
 | Unified source package | `tools/release/build_unified_release.py` |
-| Optional integrated client UI | Add `--client-suite-root <AddOns> --suite-lock <suite-lock.json>`; emitted separately from public source |
 
 See [BUILDING.en.md](docs/BUILDING.en.md) for dependencies, environment
 variables, output locations, and catalog-generation boundaries.
-
-### Two deliverables
-
-The public SoloCollections AddOn/server source bundle continues to contain only project-owned source and reviewed media; it does not vendor DragonUI BLP files. A local one-install UI build may separately produce an `integrated-client-ui.zip` and per-file SHA-256 manifest from the SoloClientSuite's exact five AddOn roots. `suite-lock.json` records third-party origins, pinned commits, project patch state, and directory hashes. The integrated archive is not a default public-source attachment, and no build command writes to a real client.
 
 ## Documentation
 

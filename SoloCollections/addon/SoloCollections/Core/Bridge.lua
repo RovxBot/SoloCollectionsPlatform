@@ -3,6 +3,10 @@ local SC = SoloCollections
 local B = SC.Bridge or {}
 SC.Bridge = B
 local CS = SC.CollectionState
+-- ClassicAPI 1.33 supplies these namespaces on 3.3.5a. Keep native prefix
+-- registration on clients that enforce it (ClassicAPI's shim is a no-op).
+local SendAddonMessage = C_ChatInfo and C_ChatInfo.SendAddonMessage or SendAddonMessage
+local RegisterAddonMessagePrefix = RegisterAddonMessagePrefix or (C_ChatInfo and C_ChatInfo.RegisterAddonMessagePrefix)
 
 B.prefix = "SC1"
 B.version = 1

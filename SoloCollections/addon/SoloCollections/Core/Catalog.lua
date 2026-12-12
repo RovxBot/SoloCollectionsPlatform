@@ -409,6 +409,7 @@ local function ensureWardrobeCatalog()
     if SC.GeneratedWardrobeCatalog then
         return true
     end
+    local LoadAddOn = C_AddOns and C_AddOns.LoadAddOn or LoadAddOn
     if not wardrobeLoadAttempted and type(LoadAddOn) == "function" then
         wardrobeLoadAttempted = true
         LoadAddOn("SoloCollections_WardrobeData")
@@ -1352,6 +1353,13 @@ function Catalog.ResolveMountDescription(record)
         if mountDescriptionCache[spellId] then
             return mountDescriptionCache[spellId]
         end
+        if C_Spell and C_Spell.GetSpellDescription then
+            local description = normalizeMountDescription(C_Spell.GetSpellDescription(spellId), record)
+            if description then
+                mountDescriptionCache[spellId] = description
+                return description
+            end
+        end
         local ezui = _G.SoloCollections_EzUI
         local fallback = ezui and ezui.MountDescriptionsZhCN
         local localText = normalizeMountDescription(fallback and fallback[spellId], record)
@@ -1569,6 +1577,7 @@ function Catalog.Get(category)
     end
     for index, sourceRecord in ipairs(source) do
         local record = resolveRecordState(category, copyRecord(sourceRecord), sourceRecord.collected)
+        if category == "MOUNTS" then enrichMountRecord(record) end
         record.favorite = getFavorite(category, record)
         result[index] = record
     end

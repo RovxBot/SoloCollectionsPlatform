@@ -210,6 +210,10 @@ local function buildCurrentNewEraAdapter(newEra)
         border:SetVertexColor(0.08, 0.08, 0.08)
         border:SetPoint("TOPRIGHT", button, "TOPRIGHT", edge, 2.3 * scale)
         border:SetPoint("BOTTOMLEFT", button, "BOTTOMLEFT", -edge, -edge)
+        if spec.onDragStart then
+            button:RegisterForDrag("LeftButton")
+            button:SetScript("OnDragStart", spec.onDragStart)
+        end
         button._neIcon, button._neBorder = icon, border
         button:SetPushedTexture("Interface\\Buttons\\UI-Quickslot-Depress")
         button:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
@@ -222,7 +226,7 @@ local function buildCurrentNewEraAdapter(newEra)
     function components:CreateRandomMountButton(parent, spec)
         spec = spec or {}
         if not spec.icon and not spec.fallbackIcon then
-            spec.fallbackIcon = "Interface\\AddOns\\DragonUI_NewEra\\Textures\\Collections\\MountUpFavourites.blp"
+            spec.fallbackIcon = "Interface\\Icons\\Ability_Mount_Charger"
         end
         return self:CreateRandomCollectionButton(parent, spec)
     end

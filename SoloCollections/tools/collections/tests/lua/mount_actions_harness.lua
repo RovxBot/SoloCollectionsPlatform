@@ -104,4 +104,18 @@ local nativeIndex
 PickupCompanion = function(_, index) nativeIndex = index end
 DragonUI.Collections.Drag("MOUNT", { index = 7 })
 assert(nativeIndex == 7, "Native class mounts retain their native action")
-print("Mount shortcut behavior passed")
+local pet = { id = 200001, collected = true, actionable = true, canonicalActionSpellId = 15999 }
+SoloCollections.Catalog.Get = function(category) return { category == "PETS" and pet or record } end
+SoloCollections.Bridge.SummonPet = function(id) calls[#calls + 1] = id end
+characterCount = 1
+local accountPet = { scAccountCollection = true, collectionId = pet.id, spellID = 15999, collected = true }
+assert(DragonUI.Collections.Drag("CRITTER", accountPet))
+assert(picked[#picked] == 38 and actions.PickupPet(pet.id) and characterCount == 2)
+local petAction = assert((loadstring or load)(macros[38].body:match("/run ([^\n]+)")))
+petAction()
+assert(calls[#calls] == pet.id)
+local count = #calls
+pet.collected = false
+petAction()
+assert(#calls == count and not actions.PickupPet(pet.id))
+print("Mount and companion shortcut behavior passed")

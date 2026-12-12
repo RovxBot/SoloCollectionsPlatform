@@ -82,10 +82,6 @@ SoloCollectionsPlatform (平台工作区)
 │   ├── data/sql/                   # 数据库 Migration 与账号级数据表结构
 │   └── conf/                       # 服务端配置模板 transmog.conf.dist
 │
-├── SoloClientSuite/                # 客户端全套 UI 集成套件（DragonUI、ClassicAPI、NewEra 等）
-│   ├── Interface/AddOns/           # 依赖解耦的 AddOns 集合
-│   └── tools/                      # 套件打包、锁文件验证与发布脚本
-│
 └── _work/                          # 自动化验收框架、基线审计与历史回溯
     └── qa-framework/               # 多客户端后台并发端到端验收套件
 ```
@@ -206,19 +202,13 @@ SoloCollectionsPlatform (平台工作区)
 
 ### 4.3 客户端插件部署（`SoloCollections`）
 
-1. **复制插件到客户端**：
-   将 `SoloCollections/addon/SoloCollections` 目录完整拷贝到魔兽客户端的 `Interface/AddOns/` 目录中：
-   ```text
-   World of Warcraft/
-   └── Interface/
-       └── AddOns/
-           └── SoloCollections/
-               ├── SoloCollections.toc
-               ├── SoloCollections.lua
-               ├── Core/
-               ├── Data/
-               └── UI/
-   ```
+1. 从上游安装 [DragonUI 3.0 和 DragonUI_Options](https://github.com/NeticSoul/DragonUI/releases)
+   及 [DragonUI_NewEra](https://github.com/ghbset/DragonUI_NewEra)。建议同时安装
+   [!!!ClassicAPI 1.33](https://gitlab.com/Tsoukie/classicapi)。迁移时移除旧的
+   `DragonUI_NewEra_*` 拆分目录。从 2.5 升级到 3.0 时，先备份配置，再按上游说明重置配置。
+   将 `SoloCollections`、`SoloCollections_WardrobeData` 并列放入 `Interface/AddOns`。
+   本地幻化及备用日志界面还需匹配的 `SoloCollections_EzUI` 素材包。
+   游戏内用 `/sc compatibility` 检查版本、日志和 SC2 状态。
 
 2. **（可选）部署 SoloCam 镜头增强模块**：
    若需开启极致特写镜头，将编译生成的 `SoloCam.dll` 放置在客户端根目录下，配合项目配套的注入器或引导器使用。
@@ -411,8 +401,8 @@ cd F:\1_projects\wow_projects\SoloCollectionsPlatform\_work\qa-framework
 
 #### 🎨 客户端 UI、现代兼容层与界面参考
 - **[DragonUI](https://github.com/NeticSoul/DragonUI)** (NeticSoul)：为 3.3.5a 带来的现代化 Dragonflight 风格基础 UI 与 HUD 框架。
-- **[DragonUI_NewEra](https://github.com/ghbset/DragonUI_NewEra)** (ghbset)：项目维护的现代 UI 平台分支，提供精美统一的金属外框、顶级 Chrome 容器与模型 Presenter。
-- **[!!!ClassicAPI](https://github.com/SuicidalKat/ClassicAPI)** (SuicidalKat 等贡献者)：强大的 3.3.5a 现代 API 兼容层与 polyfill 库，使现代 FrameXML、Mixin 与 `C_*` 命名空间能够优雅向下兼容。
+- **[DragonUI_NewEra](https://github.com/ghbset/DragonUI_NewEra)** (ghbset)：上游窗口外观、定位和标签页。
+- **[!!!ClassicAPI](https://gitlab.com/Tsoukie/classicapi)** (Tsoukie 等贡献者)：强大的 3.3.5a 现代 API 兼容层与 polyfill 库，使现代 FrameXML、Mixin 与 `C_*` 命名空间能够优雅向下兼容。
 - **[ezCollections](https://github.com/)** (ezCollections 2.2)：在 3.3.5 时代早期探索收藏界面的先驱项目与思路启发，其衣柜卡片与交互布局为本项目提供了重要灵感。
 - **[Transmorpher](https://github.com/)**：3.3.5a 经典外观预览与试衣间方案，为独立武器与装备预览架构提供了参考。
 

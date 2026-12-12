@@ -104,6 +104,27 @@ Camera workbench exports are review-only. Follow
 [CAMERA_CONTRIBUTIONS.md](CAMERA_CONTRIBUTIONS.md) and distinguish source
 checks, builds, server runtime, client runtime, and visual acceptance.
 
+## Upstream addon compatibility
+
+Use separate, unmodified upstream source checkouts. The journal integration
+test takes addon directories as arguments and runs with mock FrameXML and
+SC2 responses. From the SoloCollections directory, run both configurations
+under Lua 5.1. Set `DRAGON`, `NEWERA` and `CLASSIC` to the directories
+containing each addon's TOC.
+
+```sh
+lua5.1 tools/collections/tests/lua/upstream_journal.lua addon/SoloCollections "$DRAGON" "$NEWERA" "$CLASSIC"
+lua5.1 tools/collections/tests/lua/upstream_journal.lua addon/SoloCollections "$DRAGON" "$NEWERA"
+```
+
+The bridge uses DragonUI's journal build and row pool callbacks. It replaces
+drag handlers only on the collections controls. Check these callbacks on
+DragonUI updates. In game, run `/sc compatibility`, test both tabs and drag
+from a recycled row and the selected icon. Check an account-only mount,
+an account-only pet, a native class mount, favorite rejection, reconnect,
+combat lockdown, and the `/sc` fallback with the collections module disabled.
+Verify model rotation, previews and wardrobe loading on the actual client.
+
 ## Common commands
 
 For the active wardrobe polish checks, run `python tools/collections/check_wardrobe.py`.

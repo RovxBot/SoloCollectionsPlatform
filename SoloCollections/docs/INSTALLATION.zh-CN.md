@@ -69,6 +69,14 @@ SoloCollections.Preview.Enabled = 1
 <WoW>/Interface/AddOns/SoloCollections/SoloCollections.toc
 ```
 
+从上游安装 [DragonUI 3.0 和 DragonUI_Options](https://github.com/NeticSoul/DragonUI/releases)
+及 [DragonUI_NewEra](https://github.com/ghbset/DragonUI_NewEra)。建议同时安装
+[!!!ClassicAPI 1.33](https://gitlab.com/Tsoukie/classicapi)。迁移时移除旧的
+`DragonUI_NewEra_*` 拆分目录。从 2.5 升级到 3.0 时，先备份配置，再按上游说明重置配置。
+将 `SoloCollections`、`SoloCollections_WardrobeData` 并列放入 `Interface/AddOns`。
+本地幻化及备用日志界面还需匹配的 `SoloCollections_EzUI` 素材包。
+游戏内用 `/sc compatibility` 检查版本、日志和 SC2 状态。
+
 启动客户端，在角色选择页启用 `Solo Collections`。
 
 ## 6. 第一次启动检查

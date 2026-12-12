@@ -129,8 +129,13 @@ SoloCollections/addon/SoloCollections
 <WoW>/Interface/AddOns/SoloCollections/SoloCollections.toc
 ```
 
-`DragonUI_NewEra` 是必需依赖；它也会加载所需的 DragonUI 和 ClassicAPI。当前
-SoloCollections 直接适配 NewEra 0.1.x 的 chrome、窗口持久化和模块注册接口。
+从上游安装 [DragonUI 3.0 和 DragonUI_Options](https://github.com/NeticSoul/DragonUI/releases)
+及 [DragonUI_NewEra](https://github.com/ghbset/DragonUI_NewEra)。建议同时安装
+[!!!ClassicAPI 1.33](https://gitlab.com/Tsoukie/classicapi)。迁移时移除旧的
+`DragonUI_NewEra_*` 拆分目录。从 2.5 升级到 3.0 时，先备份配置，再按上游说明重置配置。
+将 `SoloCollections`、`SoloCollections_WardrobeData` 并列放入 `Interface/AddOns`。
+本地幻化及备用日志界面还需匹配的 `SoloCollections_EzUI` 素材包。
+游戏内用 `/sc compatibility` 检查版本、日志和 SC2 状态。
 
 ### 4. 登录检查
 
@@ -166,21 +171,16 @@ AA63A5750D60EF16746C686B3D5E26876D98953EAB08B1C026CD0FAF78E88CB8
 
 | 内容 | 命令或入口 |
 | --- | --- |
-| AddOn | 无需编译，复制 `addon/SoloCollections` |
+| AddOn | 无需编译，复制 `addon/SoloCollections` 和 `addon/SoloCollections_WardrobeData` |
 | Python 依赖 | `python -m pip install -r client-extension/SoloCam/requirements-dev.txt` |
 | AddOn/目录检查 | `python -m unittest discover -s tools/collections/tests -p "test_*.py"` |
 | SoloCam portable 检查 | `python -m unittest discover -s client-extension/SoloCam/tests -p "test_*.py"` |
 | SoloCam x86 DLL | `client-extension/SoloCam/scripts/build.ps1` |
 | 目录生成 | `tools/catalog/generate_catalog.py`，需要合法取得的外部 evidence 输入 |
 | 统一源码发布包 | `tools/release/build_unified_release.py` |
-| 可选完整客户端 UI 包 | 同一脚本增加 `--client-suite-root <AddOns> --suite-lock <suite-lock.json>`；与公共源码包分开生成 |
 
 完整依赖、环境变量、产物位置和目录生成边界见
 [编译与开发指南](docs/BUILDING.zh-CN.md)。
-
-### 两种交付物
-
-公共 SoloCollections 源码/服务端包继续只包含项目自有源码和已审核媒体，不内置 DragonUI BLP。需要一次安装完整 UI 的本地集成构建，可从 SoloClientSuite 的精确五 AddOn 根目录生成独立 `integrated-client-ui.zip` 和逐文件 SHA-256 manifest。集成包的第三方来源、固定 commit、项目 patch 状态和目录 Hash 以 `suite-lock.json` 为准；它不是默认公共源码附件，也不会由构建脚本写入真实客户端。
 
 ## 文档导航
 

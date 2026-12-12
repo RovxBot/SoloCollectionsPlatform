@@ -129,18 +129,18 @@ class AddonContractTests(unittest.TestCase):
             'adapter = "newera-0.1"',
         ):
             self.assertIn(token, platform)
-        self.assertIn("## Dependencies: DragonUI_NewEra", toc)
-        self.assertNotIn("## OptionalDeps: DragonUI, DragonUI_NewEra,", toc)
+        self.assertIn("## Dependencies: DragonUI_NewEra, DragonUI", toc)
+        self.assertIn("## OptionalDeps: !!!ClassicAPI,", toc)
 
     def test_model_presenters_fall_back_when_newera_has_no_presenter_api(self):
         provider = read_text(ADDON / "Core" / "ModelProvider.lua")
         self.assertIn('type(public.Model.CreatePresenter) == "function"', provider)
         self.assertIn('if value == "legacy" then return "legacy" end', provider)
 
-    def test_live_dragonui_collections_bridge_is_loaded_as_an_optional_adapter(self):
+    def test_live_dragonui_collections_bridge_is_loaded_after_dependencies(self):
         toc = read_text(ADDON / "SoloCollections.toc")
         bridge = read_text(ADDON / "UI" / "DragonUI" / "CollectionsBridge.lua")
-        self.assertIn("## OptionalDeps: DragonUI,", toc)
+        self.assertNotIn("## OptionalDeps: DragonUI,", toc)
         self.assertIn("UI\\DragonUI\\CollectionsBridge.lua", toc)
         for token in (
             "DragonUI.ToggleCollections",

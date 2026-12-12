@@ -7,8 +7,6 @@ dist/
 packaging/out/
 build/
 out/
-SoloClientSuite/build/
-SoloClientSuite/Interface/AddOns/SoloCollections/
 SoloCollections/_work/
 SoloCollections/build/
 SoloCollections/client-extension/SoloCam/build/

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import importlib.util
 import unittest
+from unittest.mock import patch
 
 from common import ROOT
 
@@ -63,6 +64,25 @@ class UnifiedReleaseTests(unittest.TestCase):
         self.assertIn('project_media = set(source_manifest.get("files", {}))', source)
         self.assertIn('"releaseScope": "project-authored-files-only"', source)
         self.assertIn('"externalClientMediaBundled": False', source)
+
+    def test_standalone_addon_includes_wardrobe_data_and_excludes_external_addons(self):
+        files = {
+            "addon/SoloCollections/Media/assets.json": b'{"schemaVersion":2,"files":{}}',
+            "addon/SoloCollections/SoloCollections.toc": b"",
+            "addon/SoloCollections_WardrobeData/SoloCollections_WardrobeData.toc": b"",
+            "addon/SoloCollections_WardrobeData/Data/Sets.lua": b"",
+            "addon/SoloCollections_EzUI/Assets.lua": b"",
+            "addon/DragonUI/DragonUI.toc": b"",
+            "LICENSE": b"",
+            "THIRD_PARTY_NOTICES.md": b"",
+        }
+        with patch.object(release, "commit_paths", return_value=list(files)), patch.object(
+            release, "commit_file", side_effect=lambda repo, commit, name: files[name]
+        ):
+            entries = release.addon_entries(ROOT, "test")
+        self.assertEqual({path.split("/")[0] for path in entries},
+                         {"SoloCollections", "SoloCollections_WardrobeData"})
+        self.assertIn("SoloCollections_WardrobeData/Data/Sets.lua", entries)
 
     def test_public_bundle_contains_bilingual_usage_and_asset_checksums(self):
         source = SCRIPT.read_text(encoding="utf-8")

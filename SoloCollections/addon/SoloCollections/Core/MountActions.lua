@@ -1,6 +1,7 @@
 local SC = SoloCollections
 local Actions = {}
 SC.MountActions = Actions
+SC.CompanionActions = Actions
 
 local function notice(enUS, zhCN)
     local message = SC.Localize(enUS, zhCN)
@@ -9,12 +10,14 @@ local function notice(enUS, zhCN)
     end
 end
 
-local function mountRecord(collectionId)
-    if not SC.CollectionState or SC.CollectionState.GetCategoryState("MOUNTS") ~= "Ready" then
+local function companionRecord(category, collectionId)
+    if SC.Bridge.sc2Connected == false or not SC.CollectionState
+        or SC.CollectionState.GetCategoryState(category) ~= "Ready" then
         return nil
     end
-    for _, record in ipairs(SC.Catalog.Get("MOUNTS") or {}) do
-        if record.id == collectionId and record.collected and record.actionable and record.draggable and
+    for _, record in ipairs(SC.Catalog.Get(category) or {}) do
+        if record.id == collectionId and record.collected and record.actionable
+            and (category == "PETS" or record.draggable) and
             tonumber(record.canonicalActionSpellId or 0) > 0 then
             return record
         end
@@ -28,7 +31,7 @@ local function result(ok, reason)
 end
 
 function Actions.Summon(collectionId)
-    if not mountRecord(collectionId) then
+    if not companionRecord("MOUNTS", collectionId) then
         notice("This mount is not collected or collections are still syncing.", "尚未收集该坐骑或收藏仍在同步。")
         return false
     end
@@ -51,7 +54,7 @@ end
 
 local function pickup(name, action, icon, spellId)
     if InCombatLockdown and InCombatLockdown() then
-        notice("Mount shortcuts cannot be dragged in combat.", "战斗中不能拖拽坐骑快捷方式。")
+        notice("Collection shortcuts cannot be dragged in combat.", "战斗中不能拖拽收藏快捷方式。")
         return false
     end
     if not (GetNumMacros and GetMacroInfo and CreateMacro and PickupMacro) then return false end
@@ -70,14 +73,14 @@ local function pickup(name, action, icon, spellId)
     if not index then
         local perCharacter = account >= accountLimit
         if perCharacter and character >= characterLimit then
-            notice("Free a macro slot to drag this mount to an action bar.", "请腾出一个宏栏位以拖拽此坐骑。")
+            notice("Free a macro slot to drag this shortcut to an action bar.", "请腾出一个宏栏位以拖拽此快捷方式。")
             return false
         end
         local spellName = spellId and GetSpellInfo and GetSpellInfo(spellId)
         local body = (spellName and ("#showtooltip " .. spellName .. "\n") or "") .. action
         local ok, created = pcall(CreateMacro, name, iconIndex(icon), body, perCharacter)
         if not ok or not created or created == 0 then
-            notice("Could not create the mount shortcut.", "无法创建坐骑快捷方式。")
+            notice("Could not create the shortcut.", "无法创建快捷方式。")
             return false
         end
         index = created
@@ -87,7 +90,7 @@ local function pickup(name, action, icon, spellId)
 end
 
 function Actions.Pickup(collectionId)
-    local record = mountRecord(collectionId)
+    local record = companionRecord("MOUNTS", collectionId)
     if not record then
         notice("This mount is not collected or collections are still syncing.", "尚未收集该坐骑或收藏仍在同步。")
         return false
@@ -100,4 +103,23 @@ end
 function Actions.PickupRandom()
     return pickup("SC Random Mount", "/run SoloCollections.MountActions.SummonRandom()",
         "Interface\\Icons\\Ability_Mount_RidingHorse")
+end
+
+-- A pet shared from another character has no PickupCompanion index.
+function Actions.PickupPet(collectionId)
+    local record = companionRecord("PETS", collectionId)
+    if not record then return false end
+    return pickup("SCP" .. collectionId,
+        "/run SoloCollections.CompanionActions.SummonPet(" .. collectionId .. ")",
+        record.icon, record.canonicalActionSpellId)
+end
+
+function Actions.SummonPet(collectionId)
+    if not companionRecord("PETS", collectionId) then
+        notice("This pet is unavailable or collections are still syncing.", "小宠物不可用或收藏仍在同步。")
+        return false
+    end
+    return SC.Bridge.SummonPet(collectionId, function(ok, reason)
+        if not ok then notice("Pet summon failed: " .. tostring(reason), "小宠物召唤失败：" .. tostring(reason)) end
+    end)
 end

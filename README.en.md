@@ -82,10 +82,6 @@ SoloCollectionsPlatform (Platform Workspace)
 │   ├── data/sql/                   # Database migrations & account-wide schemas
 │   └── conf/                       # Server configuration template transmog.conf.dist
 │
-├── SoloClientSuite/                # Full client UI integration suite (DragonUI, ClassicAPI, NewEra, etc.)
-│   ├── Interface/AddOns/           # Decoupled AddOn collection
-│   └── tools/                      # Suite packaging, lockfile validation & release scripts
-│
 └── _work/                          # Automated QA framework, baseline audits, regression history
     └── qa-framework/               # Multi-client headless background E2E acceptance suite
 ```
@@ -207,19 +203,15 @@ Replaces legacy NPC text dialogs with a modern, Legion-style standalone transmog
 
 ### 4.3 Client AddOn Deployment (`SoloCollections`)
 
-1. **Copy the AddOn to your client**:
-   Copy `SoloCollections/addon/SoloCollections` into your client's `Interface/AddOns/` directory:
-   ```text
-   World of Warcraft/
-   └── Interface/
-       └── AddOns/
-           └── SoloCollections/
-               ├── SoloCollections.toc
-               ├── SoloCollections.lua
-               ├── Core/
-               ├── Data/
-               └── UI/
-   ```
+1. Install [DragonUI 3.0 and DragonUI_Options](https://github.com/NeticSoul/DragonUI/releases)
+   and [DragonUI_NewEra](https://github.com/ghbset/DragonUI_NewEra) directly from upstream.
+   [!!!ClassicAPI 1.33](https://gitlab.com/Tsoukie/classicapi) is recommended.
+   Remove old split `DragonUI_NewEra_*` folders when migrating. Back up your settings
+   before following DragonUI's 2.5 to 3.0 profile reset instructions.
+   Copy `SoloCollections` and `SoloCollections_WardrobeData` as sibling folders under
+   `Interface/AddOns`. For local wardrobe and fallback journal artwork, also install
+   the matching `SoloCollections_EzUI` folder. Use `/sc compatibility` to check the
+   loaded versions, journal and SC2 status.
 
 2. **(Optional) Install SoloCam Camera Extension**:
    For enhanced close-up camera framing, place the compiled `SoloCam.dll` into the game root directory and launch using the accompanying injector/loader.
@@ -412,8 +404,8 @@ This project builds upon years of research, exploration, and tooling from across
 
 #### 🎨 Client UI, Modern Compatibility Layers & Interface Design
 - **[DragonUI](https://github.com/NeticSoul/DragonUI)** (NeticSoul): The stunning modern Dragonflight-style base UI and HUD framework for 3.3.5a.
-- **[DragonUI_NewEra](https://github.com/ghbset/DragonUI_NewEra)** (ghbset): The project-maintained UI platform branch offering unified metallic chrome, top-level containers, and stable model presenters.
-- **[!!!ClassicAPI](https://github.com/SuicidalKat/ClassicAPI)** (SuicidalKat & contributors): Powerful 3.3.5a modern API compatibility layer and polyfill library enabling modern FrameXML, Mixins, and `C_*` namespaces to run on 3.3.5a.
+- **[DragonUI_NewEra](https://github.com/ghbset/DragonUI_NewEra)** (ghbset): Upstream window styling, positioning and tabs.
+- **[!!!ClassicAPI](https://gitlab.com/Tsoukie/classicapi)** (Tsoukie & contributors): Powerful 3.3.5a modern API compatibility layer and polyfill library enabling modern FrameXML, Mixins, and `C_*` namespaces to run on 3.3.5a.
 - **[ezCollections](https://github.com/)** (ezCollections 2.2): The early pioneer exploring collections interfaces on 3.3.5a; its wardrobe card layouts and interaction models served as crucial design inspirations.
 - **[Transmorpher](https://github.com/)**: Classic 3.3.5a appearance preview and dressing room solutions that inspired our standalone weapon and equipment preview workflows.
 
